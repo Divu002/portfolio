@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divyansh Singh Guleria — IT Admin & AI/ML Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1E2D3D;
+    --navy-light: #2A3F54;
+    --blue: #4A9EFF;
+    --blue-dim: #2A7ACC;
+    --cream: #F0EDE6;
+    --cream-dim: #B8B4AD;
+    --green: #3ECFA0;
+    --text: #E8E4DD;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ──────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(13, 27, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74, 158, 255, 0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ─── HERO ──────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grid background */
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .hero-name .last { color: var(--blue); }
+
+  .hero-terminal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    color: var(--green);
+    margin-bottom: 36px;
+    min-height: 2em;
+  }
+  .hero-terminal .prompt { color: var(--blue-dim); margin-right: 8px; }
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--green);
+    vertical-align: text-bottom;
+    animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-bio {
+    max-width: 540px;
+    color: var(--cream-dim);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #6AB5FF; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(74,158,255,0.4);
+    color: var(--blue);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--blue); background: rgba(74,158,255,0.08); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cream-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--cream-dim);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollAnim { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ─── SECTIONS ──────────────────────────────── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blue);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: rgba(74,158,255,0.4);
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--cream);
+    margin-bottom: 60px;
+  }
+
+  /* ─── ABOUT ──────────────────────────────────── */
+  #about {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(74,158,255,0.07);
+    border-bottom: 1px solid rgba(74,158,255,0.07);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--cream-dim);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-size: 1.02rem;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--cream); }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .stat-card {
+    background: var(--navy-light);
+    padding: 28px 24px;
+    border: 1px solid rgba(74,158,255,0.1);
+  }
+  .stat-card:first-child { border-radius: 8px 0 0 0; }
+  .stat-card:nth-child(2) { border-radius: 0 8px 0 0; }
+  .stat-card:nth-child(3) { border-radius: 0 0 0 8px; }
+  .stat-card:nth-child(4) { border-radius: 0 0 8px 0; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── EXPERIENCE ─────────────────────────────── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(74,158,255,0.08);
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .exp-meta {
+    padding-top: 4px;
+  }
+  .exp-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    font-weight: 500;
+  }
+  .exp-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: rgba(62, 207, 160, 0.1);
+    border: 1px solid rgba(62,207,160,0.2);
+    color: var(--green);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-bullets li {
+    color: var(--cream-dim);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    padding-left: 20px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 0.75rem;
+    top: 4px;
+  }
+  .exp-tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    padding: 4px 12px;
+    border-radius: 3px;
+    background: rgba(74,158,255,0.08);
+    border: 1px solid rgba(74,158,255,0.15);
+    color: var(--blue);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── SKILLS ────────────────────────────────── */
+  #skills { background: var(--navy-mid); border-top: 1px solid rgba(74,158,255,0.07); border-bottom: 1px solid rgba(74,158,255,0.07); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(74,158,255,0.1);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(74,158,255,0.3); transform: translateY(-3px); }
+
+  .skill-icon {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+  .skill-cat {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--cream);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .skill-list li {
+    font-size: 0.84rem;
+    color: var(--cream-dim);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .skill-list li::before { content: '·'; position: absolute; left: 0; color: var(--blue); }
+
+  /* ─── EDUCATION ──────────────────────────────── */
+  .edu-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(74,158,255,0.12);
+    border-radius: 10px;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 20px;
+  }
+  .edu-degree {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .edu-school {
+    color: var(--cream-dim);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .edu-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+  }
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .cert-item {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: rgba(62, 207, 160, 0.05);
+    border: 1px solid rgba(62,207,160,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cert-icon { font-size: 1.4rem; }
+  .cert-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: 0.95rem;
+  }
+  .cert-org { font-size: 0.8rem; color: var(--cream-dim); margin-top: 2px; }
+
+  /* ─── CONTACT ──────────────────────────────── */
+  #contact { text-align: center; }
+  .contact-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .contact-inner p {
+    color: var(--cream-dim);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--cream-dim);
+    font-size: 0.88rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .contact-link:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .contact-link .icon { font-size: 1rem; }
+
+  /* ─── FOOTER ─────────────────────────────────── */
+  footer {
+    padding: 28px 60px;
+    border-top: 1px solid rgba(74,158,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--cream-dim);
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* ─── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 70px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .edu-card { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+    .hero-scroll { display: none; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 2.8rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">D<span>.</span>Guleria</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Available for opportunities · Delhi, India</div>
+  <h1 class="hero-name">Divyansh<br>Singh <span class="last">Guleria</span></h1>
+  <div class="hero-terminal">
+    <span class="prompt">~/me $</span>
+    <span id="typed-text"></span><span class="cursor"></span>
+  </div>
+  <p class="hero-bio">
+    AI &amp; ML student running real IT infrastructure for a 38-person company — solo. 
+    I bridge the gap between intelligent systems and the humans who use them every day.
+  </p>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">The person behind the tickets</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a 3rd-year <strong>B.Tech student in AI &amp; Machine Learning</strong> at GGSIPU, East Delhi — 
+        and I don't just study technology, I operate it. Since October 2025 I've been the 
+        <strong>sole IT administrator</strong> at Hemsworth Consulting, managing their entire Microsoft 365 
+        environment for a 38-person team.
+      </p>
+      <p>
+        That means I own everything: user lifecycle from day-one onboarding to final offboarding, 
+        licence management, device setup, network connectivity, and first-line support. When something 
+        breaks, I fix it. No team to escalate to — just me, the problem, and a solution.
+      </p>
+      <p>
+        I'm also the person who introduced AI tools into the workflow — helping colleagues use 
+        Copilot, ChatGPT, and generative tools to work smarter. That's where my two worlds meet.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">38+</div>
+        <div class="stat-label">Users managed in M365</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Administrator (me)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Months hands-on sysadmin</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3rd</div>
+        <div class="stat-label">Year of B.Tech AI/ML</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title">What I've built and run</h2>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-date">OCT 2025 — PRESENT</div>
+      <div class="exp-company">Hemsworth Consulting<br>New Delhi</div>
+      <div class="exp-tag">Current Role</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">IT Administrator Trainee &amp; AI Support</div>
+      <ul class="exp-bullets">
+        <li>Own the full Microsoft 365 tenant for 38+ users — user lifecycle (creation, modification, offboarding), licence management, and security group configuration.</li>
+        <li>Maintain and troubleshoot IT infrastructure: network connectivity, device configuration, software installations, and hardware issues across the office.</li>
+        <li>Handle all user provisioning and access control — correct permissions for new joiners, prompt revocation on offboarding, no loose ends.</li>
+        <li>Operate as the first and only IT support line — logging issues, resolving tickets, and escalating to vendors when needed.</li>
+        <li>Introduced AI-assisted tools to improve team productivity, helping employees use AI for content creation, presentations, and drafting tasks.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="chip">Microsoft 365</span>
+        <span class="chip">User Provisioning</span>
+        <span class="chip">Access Control</span>
+        <span class="chip">IT Infrastructure</span>
+        <span class="chip">AI Tools</span>
+        <span class="chip">MS Copilot</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-date">SUMMER 2024</div>
+      <div class="exp-company">IBM SkillBuild Program</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">AI Intern</div>
+      <ul class="exp-bullets">
+        <li>Completed IBM-certified AI modules covering AI agents, model training, and real-world application of machine learning systems.</li>
+        <li>Built hands-on capstone projects applying AI fundamentals to practical problem-solving scenarios.</li>
+        <li>Earned IBM SkillBuild AI Fundamentals certification upon programme completion.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="chip">AI Fundamentals</span>
+        <span class="chip">ML Concepts</span>
+        <span class="chip">IBM Certification</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-date">2023 — 2024</div>
+      <div class="exp-company">Undisclosed</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Sales &amp; Operations Intern</div>
+      <ul class="exp-bullets">
+        <li>Supported outreach, client communication, scheduling, and day-to-day operational coordination tasks.</li>
+        <li>Built foundational skills in professional communication, task management, and working within a team structure.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="chip">Client Communication</span>
+        <span class="chip">Operations</span>
+        <span class="chip">Scheduling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 — Skills</div>
+  <h2 class="section-title">Tools I work with daily</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-cat">Microsoft 365 &amp; Cloud</div>
+      <ul class="skill-list">
+        <li>M365 Admin Center</li>
+        <li>User lifecycle management</li>
+        <li>Licence management</li>
+        <li>Security groups &amp; permissions</li>
+        <li>Microsoft Copilot</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-cat">IT Support &amp; Infrastructure</div>
+      <ul class="skill-list">
+        <li>Hardware troubleshooting</li>
+        <li>Software installation &amp; config</li>
+        <li>Network &amp; connectivity diagnosis</li>
+        <li>Device setup &amp; configuration</li>
+        <li>Ticket logging &amp; resolution</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-cat">AI &amp; Machine Learning</div>
+      <ul class="skill-list">
+        <li>AI agent concepts</li>
+        <li>ML model training (academic)</li>
+        <li>ChatGPT — advanced daily use</li>
+        <li>Prompt engineering</li>
+        <li>AI-assisted productivity tools</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-cat">Coding &amp; Dev</div>
+      <ul class="skill-list">
+        <li>HTML / CSS (working level)</li>
+        <li>AI-assisted development</li>
+        <li>Academic ML projects (Python)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-cat">Access &amp; Identity</div>
+      <ul class="skill-list">
+        <li>User provisioning</li>
+        <li>Access control &amp; permissions</li>
+        <li>Onboarding / offboarding flows</li>
+        <li>Security group configuration</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗣️</div>
+      <div class="skill-cat">Soft Skills</div>
+      <ul class="skill-list">
+        <li>Non-technical user communication</li>
+        <li>Problem-solving under pressure</li>
+        <li>Time management</li>
+        <li>Self-directed work</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">04 — Education</div>
+  <h2 class="section-title">Where the theory lives</h2>
+
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Machine Learning</div>
+      <div class="edu-school">Guru Gobind Singh Indraprastha University, East Delhi Campus</div>
+      <div class="edu-note">3rd Year · Expected 2027</div>
+    </div>
+    <div class="edu-year">2023 → 2027</div>
+  </div>
+
+  <div class="cert-item">
+    <div class="cert-icon">🏅</div>
+    <div>
+      <div class="cert-name">AI Fundamentals Certification</div>
+      <div class="cert-org">IBM SkillBuild · 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">05 — Contact</div>
+  <h2 class="section-title" style="text-align:center;">Let's talk</h2>
+  <div class="contact-inner">
+    <p>
+      I'm looking for a Junior Sysadmin or IT Admin role where I can deepen my infrastructure 
+      knowledge in a structured team environment. Open to internships and trainee roles too.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:divyanshsinghguleria2005@gmail.com" class="contact-link">
+        <span class="icon">✉</span> divyanshsinghguleria2005@gmail.com
+      </a>
+      <a href="tel:+919958632451" class="contact-link">
+        <span class="icon">☎</span> +91 99586 32451
+      </a>
+      <a href="#" class="contact-link">
+        <span class="icon">📍</span> Delhi, India
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Divyansh Singh Guleria</span>
+  <span>Built with intention · Delhi, India</span>
+</footer>
+
+<script>
+  // Terminal typing effect
+  const phrases = [
+    "IT Administrator @ Hemsworth Consulting",
+    "AI & ML Student @ GGSIPU",
+    "Microsoft 365 · User Provisioning · Access Control",
+    "Building where infrastructure meets intelligence"
+  ];
+
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+  let pauseTimer = null;
+  const el = document.getElementById('typed-text');
+
+  function type() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(type, 2000);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 30 : 55);
+  }
+  type();
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.style.color = l.getAttribute('href') === '#' + e.target.id
+            ? 'var(--blue)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
